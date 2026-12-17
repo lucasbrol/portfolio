@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { chunkMarkdown, extractUrls, splitLong } from "@/lib/chunk";
-import { cleanReadme, repoToDoc } from "@/lib/github";
+import { PROJECTS, cleanReadme, enrichRepos, repoToDoc } from "@/lib/github";
+import type { RepoSummary } from "@/lib/types";
 import { rateLimit } from "@/lib/rate-limit";
 import { cosine, topK } from "@/lib/similarity";
 import { geminiEmbedder, rateLimitDelayMs, tokenize } from "@/lib/embeddings";
@@ -91,6 +92,59 @@ describe("github", () => {
     expect(doc.url).toBe("https://github.com/o/AlphaPulse");
     expect(doc.text).toContain("trabalho em grupo");
     expect(doc.text).toContain("Link do repositório: https://github.com/o/AlphaPulse");
+  });
+
+  const repo = (name: string, extra: Partial<RepoSummary> = {}): RepoSummary => ({
+    name,
+    description: null,
+    url: `https://github.com/lucasbrol/${name}`,
+    language: null,
+    topics: [],
+    updatedAt: "2026-01-01T00:00:00Z",
+    homepage: null,
+    owner: "lucasbrol",
+    ...extra,
+  });
+
+  it("enrichRepos põe nome amigável, resumo em PT/EN e etiqueta de grupo", () => {
+    const [labdeprog] = enrichRepos([repo("labdeprog")]);
+    expect(labdeprog.displayName).toBe("LabDeProg — e-commerce");
+    expect(labdeprog.summary?.pt).toContain("Django");
+    expect(labdeprog.summary?.en).toContain("Django");
+    expect(labdeprog.collaboration).toBe(true);
+  });
+
+  it("enrichRepos mantém repositório novo (sem texto revisado) com a descrição do GitHub, depois dos destaques e do mais recente ao mais antigo", () => {
+    const out = enrichRepos([
+      repo("projeto-antigo", { description: "antigo", updatedAt: "2026-01-01T00:00:00Z" }),
+      repo("projeto-novo", { description: "novo", updatedAt: "2026-12-01T00:00:00Z" }),
+      repo("ParkFinder"),
+    ]);
+    expect(out.map((r) => r.name)).toEqual(["ParkFinder", "projeto-novo", "projeto-antigo"]);
+    expect(out[1].summary).toBeUndefined();
+    expect(out[1].description).toBe("novo");
+  });
+
+  it("enrichRepos não aplica textos do Lucas a repositório de mesmo nome em outra conta", () => {
+    const [other] = enrichRepos([repo("portfolio", { owner: "outra-pessoa", url: "https://github.com/outra-pessoa/portfolio" })]);
+    expect(other.summary).toBeUndefined();
+  });
+
+  it("todo resumo revisado tem PT e EN curtos o bastante para o card", () => {
+    for (const [name, info] of Object.entries(PROJECTS)) {
+      for (const text of [info.summary.pt, info.summary.en]) {
+        expect(text.length, name).toBeGreaterThan(20);
+        expect(text.length, name).toBeLessThanOrEqual(260);
+      }
+    }
+  });
+
+  it("repoToDoc usa o resumo revisado e o nome amigável", () => {
+    const [pf] = enrichRepos([repo("ParkFinder")]);
+    const doc = repoToDoc(pf, null);
+    expect(doc.text).toContain("# Repositório: ParkFinder (ParkFinder (TCC))");
+    expect(doc.text).toContain("Resumo: Meu TCC");
+    expect(doc.text).not.toContain("não tem descrição");
   });
 });
 

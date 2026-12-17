@@ -31,6 +31,10 @@ export interface RepoSummary {
   homepage: string | null;
   owner: string;
   collaboration?: boolean;
+  /** Nome amigável mostrado no card (ex.: "Agenda UFV"). Sem ele, usa o nome do repositório. */
+  displayName?: string;
+  /** Resumo revisado do projeto, em português e inglês (tem prioridade sobre a descrição do GitHub). */
+  summary?: { pt: string; en: string };
 }
 
 export interface ChatMessage {

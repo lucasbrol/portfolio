@@ -26,6 +26,18 @@ test.describe("Página", () => {
     for (const h of hrefs) expect(h).toMatch(/^https:\/\/github\.com\//);
   });
 
+  test("cada projeto tem nome amigável e resumo (nenhum card sem descrição), em PT e EN", async ({ page }) => {
+    await page.goto("/");
+    const repos = page.getByTestId("repos");
+    await expect(repos.getByRole("heading", { name: "ParkFinder (TCC)" })).toBeVisible();
+    await expect(repos.getByRole("heading", { name: "EventHub — Playwright" })).toBeVisible();
+    await expect(repos).toContainText("79 testes");
+    await expect(repos).not.toContainText("Sem descrição");
+    await page.getByTestId("lang-en").click();
+    await expect(repos).toContainText("79 tests");
+    await expect(repos).not.toContainText("No description");
+  });
+
   test("troca o idioma para inglês e lembra a escolha", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("lang-en").click();

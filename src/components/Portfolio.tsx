@@ -173,10 +173,10 @@ export function Portfolio({ repos }: { repos: RepoSummary[] }) {
             {[...own, ...collab].map((r) => (
               <a key={r.url} className="repo" href={r.url} target="_blank" rel="noopener noreferrer">
                 <div className="repo-top">
-                  <h3>{r.name}</h3>
+                  <h3>{r.displayName ?? r.name}</h3>
                   {r.collaboration && <span className="tag">{t.projects.collab}</span>}
                 </div>
-                <p>{r.description ?? t.projects.noDescription}</p>
+                <p>{r.summary?.[lang] ?? r.description ?? t.projects.noDescription}</p>
                 <div className="repo-meta">
                   {r.language && <span>{r.language}</span>}
                   <span className="repo-link">{t.projects.view} ↗</span>
