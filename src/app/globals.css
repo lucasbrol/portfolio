@@ -186,10 +186,10 @@ h1 span {
   display: flex; flex-direction: column; gap: 10px; padding: 20px; text-decoration: none;
   background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; transition: transform 0.15s, border-color 0.15s;
 }
-.repo-featured { grid-column: 1 / -1; border-left: 4px solid var(--accent); }
-.repo-featured h3 { font-size: 24px; }
-.repo-featured p { font-size: 17px; max-width: 72ch; }
-.repo-featured .repo-event { font-size: 15px; color: var(--ink); }
+.repo.repo-featured { grid-column: 1 / -1; border-left: 4px solid var(--accent); }
+.repo.repo-featured h3 { font-size: 24px; }
+.repo.repo-featured p { font-size: 17px; max-width: 72ch; }
+.repo.repo-featured .repo-event { font-size: 15px; color: var(--ink); }
 .repo:hover { border-color: var(--ink); transform: translateY(-2px); }
 .repo-top { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
 .repo h3 { font: 600 16px var(--mono); margin: 0; word-break: break-word; }
