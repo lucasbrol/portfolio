@@ -2,31 +2,8 @@
 
 Os repositórios públicos do Lucas no GitHub também são sincronizados automaticamente nesta base. Abaixo está o contexto de cada projeto: do que se trata, como funciona, as tecnologias e o papel do Lucas.
 
-## ParkFinder (TCC) — do que se trata
-O ParkFinder é o Trabalho de Conclusão de Curso (TCC) do Lucas em Sistemas de Informação na UFV, orientado pelo Prof. Guilherme Mendonça Freire. É um aplicativo mobile que mostra ao motorista a chance de encontrar vaga de estacionamento em uma região antes de ele chegar lá. A ideia é de crowdsensing participativo: os próprios motoristas alimentam os dados. O estudo de caso é a cidade de Ouro Branco (MG). Os bairros de referência são Centro, Pioneiros, Primeiro de Maio, Siderurgia e Luzia Augusta, e hoje a cidade inteira está coberta por zonas (ver abaixo). O projeto está em desenvolvimento, com a defesa prevista para 2027, e o código é público no GitHub. Repositório: https://github.com/lucasbrol/ParkFinder
-
-## ParkFinder (TCC) — como funciona
-1. Depois do login, o app pergunta "para onde você vai?" e o motorista escolhe o destino no mapa ou por busca de endereço.
-2. A API descobre em qual região fica o destino com uma operação espacial do PostGIS (ST_Contains) e calcula a disponibilidade em tempo real.
-3. O índice de disponibilidade é: respostas "sim" / (respostas "sim" + "não") na última hora. Com 70% ou mais a chance é alta, entre 40% e 70% é média, abaixo de 40% é baixa, e com menos de 5 registros aparece "informação insuficiente". Os limites são configuráveis.
-4. O mapa também mostra os estacionamentos da região, incluindo os pagos.
-5. Ao chegar, o motorista responde se conseguiu estacionar, e essa resposta alimenta o índice da região.
-
-## ParkFinder (TCC) — tecnologias
-Back-end: Python, FastAPI assíncrono, Pydantic, SQLAlchemy 2 com asyncpg e GeoAlchemy2, Shapely, Alembic (migrações), autenticação com JWT e bcrypt, documentação automática com Swagger/OpenAPI. Banco: PostgreSQL com PostGIS e índices espaciais GiST. Aplicativo: React Native com Expo e TypeScript, mapas com react-native-maps e OpenStreetMap, localização e notificações. Testes: unitários e de integração com Pytest contra um banco PostGIS real. Infraestrutura: Docker e Docker Compose. A arquitetura do back-end é em camadas (rotas, serviços, repositórios, modelos e schemas) e segue a LGPD, coletando o mínimo de dados.
-
-## ParkFinder (TCC) — novidades de novembro e dezembro de 2026
-- Zonas da cidade inteira: como Ouro Branco não tem limites oficiais de bairros em formato digital (nem no IBGE), o Lucas montou as zonas a partir de dados do OpenStreetMap, com diagramas de Voronoi e agrupamento de pontos de interesse. A versão 2 tem 17 corredores comerciais, 23 escolas e 148 setores de bairro.
-- Mitigação do "cold start" (poucos dados no começo): a estimativa em cascata usa primeiro a zona agora, depois o bairro, depois o histórico das últimas 8 semanas no mesmo tipo de dia (útil, férias, sábado, domingo ou feriado) e horário. Cada resposta diz de onde veio a estimativa e o nível de confiança.
-- Avaliação das previsões: cada viagem guarda a chance mostrada e o resultado informado, e o sistema calcula o escore de Brier e a taxa de acerto por classe.
-- Busca de destino por nome, com catálogo próprio de lugares de Ouro Branco que tolera erros de digitação e apelidos (por exemplo, "pio 12" ou "magalu").
-- "Reportar algo", inspirado no Waze: rua fechada, evento, fiscalização ou estacionamento fechado, com validade automática e confirmação por quem passa perto.
-- Pergunta opcional "quanto tempo levou para achar a vaga?", que mostra o tempo típico de cada zona.
-- Pontos, níveis e conquistas para incentivar a participação, favoritos e destinos recentes, e um painel de administração.
-- LGPD: política de privacidade versionada com aceite, exportação de todos os dados, exclusão da conta e anonimização das posições depois de 90 dias.
-
-## ParkFinder (TCC) — testes e qualidade
-O back-end do ParkFinder tem mais de 100 testes automatizados com Pytest, separados em unitários (classificação da disponibilidade, cold start, busca de lugares, segurança, schemas e geocodificação) e de integração, que rodam contra um banco PostgreSQL com PostGIS real (API, viagens, LGPD, reportes e busca). As regras da classificação, como o mínimo de 5 respostas e os limites de 70% e 40%, são configuráveis e testadas nos valores limite. O Lucas também mantém um registro de todas as fontes de dados e decisões de projeto para citar na monografia.
+## TCC do Lucas
+O Lucas está fazendo o TCC em Sistemas de Informação na UFV: um aplicativo mobile, ainda em desenvolvimento, com defesa prevista para 2027. Ele prefere não divulgar o nome nem a ideia do aplicativo até a apresentação. Se alguém perguntar do que se trata, o assistente deve dizer que o Lucas mantém os detalhes em reserva até a defesa e não deve tentar adivinhar o tema. O que pode ser dito: o back-end é em Python com FastAPI e PostgreSQL, o aplicativo é em React Native com Expo e TypeScript, e tudo roda em Docker. Do lado de QA, o back-end tem mais de 100 testes automatizados com Pytest, unitários e de integração contra um banco PostgreSQL real, com as regras de negócio testadas nos valores limite, e o projeto segue a LGPD (coleta mínima de dados, exportação e exclusão da conta).
 
 ## AlphaPulse (trabalho em grupo) — do que se trata
 O AlphaPulse é um trabalho em grupo da disciplina SIN 323 – Inteligência Artificial (UFV, 2026), feito pelo Lucas com colegas, incluindo o Otavio Pierin, e orientado pela Profa. Larissa Ferreira Rodrigues Moreira. É um monitor de sentimento de notícias financeiras do Ibovespa: ele coleta manchetes reais, mede o sentimento de cada uma com um modelo de linguagem especializado em finanças e testa se esse sentimento ajuda a prever o próximo pregão. É um projeto acadêmico e não é recomendação de investimento. Todo o projeto foi desenvolvido em conjunto pelo grupo, sem divisão de partes entre os integrantes. Repositório: https://github.com/otavio-pierin/AlphaPulse
@@ -71,4 +48,4 @@ Na graduação, o Lucas implementou algoritmos de ordenação em C: Insertion So
 Este site é um projeto do Lucas: um portfólio em Next.js e TypeScript com um assistente que usa RAG (Retrieval-Augmented Generation) com o Gemini para responder apenas com base em informações verificadas sobre ele. Tem testes automatizados com Vitest e Playwright, CI com GitHub Actions e uma avaliação que confere se o assistente não inventa respostas. Repositório: https://github.com/lucasbrol/portfolio
 
 ## Perfil do GitHub
-O README do perfil do Lucas no GitHub mostra um cartão com todas as tecnologias que ele já usou, indicando em qual projeto cada uma foi usada, além de um destaque animado do ParkFinder. Perfil: https://github.com/lucasbrol
+O README do perfil do Lucas no GitHub mostra um cartão com todas as tecnologias que ele já usou, indicando em qual projeto cada uma foi usada. Perfil: https://github.com/lucasbrol

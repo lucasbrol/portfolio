@@ -3,6 +3,43 @@ import type { RepoSummary } from "./types";
 
 export const GITHUB_USER = process.env.GITHUB_USER ?? "lucasbrol";
 
+/**
+ * Projetos que o Lucas pediu para não mostrar (ex.: o TCC, para proteger a ideia).
+ * Ficam fora do site e da base do assistente, mesmo sendo públicos no GitHub.
+ */
+export const HIDDEN_REPOS = ["parkfinder"];
+
+/** Palavras que, num README, indicam texto sobre um projeto escondido. */
+export const HIDDEN_TERMS = ["parkfinder", "estacionamento", "parking"];
+
+export function isHiddenRepo(name: string): boolean {
+  return HIDDEN_REPOS.includes(name.toLowerCase());
+}
+
+/**
+ * Tira de um texto em Markdown as seções cujo título cita um projeto escondido
+ * e qualquer linha que cite um deles.
+ */
+export function redactHidden(md: string): string {
+  const hit = (line: string) => HIDDEN_TERMS.some((t) => line.toLowerCase().includes(t));
+  const out: string[] = [];
+  let skipLevel = 0;
+  for (const line of md.split("\n")) {
+    const heading = /^(#{1,6})\s/.exec(line);
+    if (heading) {
+      const level = heading[1].length;
+      if (skipLevel && level <= skipLevel) skipLevel = 0;
+      if (!skipLevel && hit(line)) {
+        skipLevel = level;
+        continue;
+      }
+    }
+    if (skipLevel || hit(line)) continue;
+    out.push(line);
+  }
+  return out.join("\n");
+}
+
 /** Repositórios de trabalhos em grupo hospedados em contas de colegas. */
 export const COLLABORATIONS: RepoSummary[] = [
   {
@@ -52,13 +89,6 @@ interface ProjectInfo {
  * novos, sem entrada, aparecem depois, do mais recente para o mais antigo.
  */
 export const PROJECTS: Record<string, ProjectInfo> = {
-  parkfinder: {
-    displayName: "ParkFinder (TCC)",
-    summary: {
-      pt: "Meu TCC: app mobile (React Native + FastAPI + PostGIS) que mostra a chance de achar vaga de estacionamento em cada zona de Ouro Branco, com dados dos próprios motoristas. Mais de 100 testes com Pytest.",
-      en: "My thesis: a mobile app (React Native + FastAPI + PostGIS) that shows the chance of finding a parking spot in each zone of Ouro Branco, fed by drivers themselves. 100+ Pytest tests.",
-    },
-  },
   "eventhub-playwright-tests": {
     displayName: "EventHub — Playwright",
     summary: {
@@ -121,8 +151,8 @@ export const PROJECTS: Record<string, ProjectInfo> = {
   lucasbrol: {
     displayName: "Perfil do GitHub",
     summary: {
-      pt: "README do meu perfil: cartão com todas as tecnologias que já usei e em qual projeto, e um destaque do ParkFinder.",
-      en: "My profile README: a card with every technology I've used and in which project, plus a ParkFinder spotlight.",
+      pt: "README do meu perfil: cartão com todas as tecnologias que já usei e em qual projeto.",
+      en: "My profile README: a card with every technology I've used and in which project.",
     },
   },
 };
@@ -135,6 +165,7 @@ export function enrichRepos(repos: RepoSummary[]): RepoSummary[] {
     return i === -1 ? order.length : i;
   };
   return repos
+    .filter((r) => !isHiddenRepo(r.name))
     .map((r) => {
       const collab = COLLABORATIONS.find((c) => c.url === r.url);
       if (collab) return { ...r, displayName: collab.displayName, summary: collab.summary, collaboration: true };
@@ -151,9 +182,10 @@ export function enrichRepos(repos: RepoSummary[]): RepoSummary[] {
 }
 
 /** Repositórios que não devem aparecer no site nem no chat. */
-const EXCLUDE = new Set(
-  (process.env.GITHUB_EXCLUDE ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
-);
+const EXCLUDE = new Set([
+  ...HIDDEN_REPOS,
+  ...(process.env.GITHUB_EXCLUDE ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
+]);
 
 interface GhRepo {
   name: string;
@@ -210,7 +242,7 @@ export async function fetchReadme(owner: string, repo: string, f: Fetch = fetch)
 
 /** Limpa o README (tira imagens, badges e HTML) e limita o tamanho. */
 export function cleanReadme(md: string, max = 4000): string {
-  return md
+  return redactHidden(md)
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/<[^>]+>/g, " ")

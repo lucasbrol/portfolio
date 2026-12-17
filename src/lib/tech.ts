@@ -25,7 +25,7 @@ export interface TechGroup {
   items: Tech[];
 }
 
-const PF = "ParkFinder";
+const PF = "TCC";
 const AP = "AlphaPulse";
 const LK = "Leukemia Classification";
 const PO = "Portfolio";

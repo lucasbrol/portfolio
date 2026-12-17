@@ -6,13 +6,13 @@ Onde o Lucas usou cada tecnologia. Uma ferramenta aparecer aqui significa que el
 - Jira: projeto EventHub QA (gestão de bugs e do fluxo de testes).
 - Postman: testes de API (citado pelo Lucas como ferramenta de QA).
 - Playwright: automação de testes de API e de interface do projeto EventHub (79 testes) e testes de ponta a ponta (E2E) deste portfólio.
-- Pytest: testes do ParkFinder, do e-commerce LabDeProg e do RideFleet.
+- Pytest: testes do TCC, do e-commerce LabDeProg e do RideFleet.
 - Vitest: testes unitários deste portfólio.
-- Swagger/OpenAPI: documentação da API do ParkFinder e do RideFleet.
+- Swagger/OpenAPI: documentação da API do TCC e do RideFleet.
 
 ## Linguagens — onde usou
-- Python: ParkFinder, AlphaPulse, Leukemia Classification, LabDeProg, RideFleet e os jogos em Pygame.
-- TypeScript: aplicativo do ParkFinder e este portfólio.
+- Python: TCC, AlphaPulse, Leukemia Classification, LabDeProg, RideFleet e os jogos em Pygame.
+- TypeScript: aplicativo do TCC e este portfólio.
 - JavaScript: Agenda UFV, LabDeProg, o front-end do RideFleet e a automação de testes do EventHub com Playwright.
 - PHP: Agenda UFV.
 - C: algoritmos de ordenação da graduação.
@@ -27,7 +27,7 @@ Onde o Lucas usou cada tecnologia. Uma ferramenta aparecer aqui significa que el
 - Gemini: assistente com RAG deste portfólio.
 
 ## Back-end e dados — onde usou
-- FastAPI, Pydantic, SQLAlchemy, Alembic, JWT, PostgreSQL e PostGIS: back-end do ParkFinder.
+- FastAPI, Pydantic, SQLAlchemy, Alembic, JWT, PostgreSQL e PostGIS: back-end do TCC.
 - Django e MySQL: e-commerce LabDeProg.
 - FastAPI, Pydantic, SQLAlchemy (assíncrono) e PostgreSQL: back-end do RideFleet.
 - Redis (Redis Streams e script Lua): filas de corridas e relógio de Lamport do RideFleet.
@@ -35,9 +35,9 @@ Onde o Lucas usou cada tecnologia. Uma ferramenta aparecer aqui significa que el
 - Node.js: ambiente do portfólio e do aplicativo Expo, e a API de demonstração (Express) do EventHub usada nos testes com Playwright.
 
 ## Mobile, web e DevOps — onde usou
-- React Native, Expo e OpenStreetMap: aplicativo do ParkFinder.
+- React Native, Expo e OpenStreetMap: aplicativo do TCC.
 - React e Next.js: este portfólio. React com Vite: front-end do RideFleet.
-- Docker e Docker Compose: ParkFinder, LabDeProg e RideFleet.
+- Docker e Docker Compose: TCC, LabDeProg e RideFleet.
 - Nginx (load balancer), Prometheus e Grafana (métricas e dashboards): RideFleet.
 - GitHub Actions: CI deste portfólio e da automação de testes do EventHub.
 - Git e GitHub: todos os projetos.

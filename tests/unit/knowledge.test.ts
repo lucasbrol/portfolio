@@ -26,7 +26,7 @@ describe("base de conhecimento", () => {
   });
 
   it("contém os fatos essenciais", () => {
-    for (const fact of ["Ouro Branco", "Universidade Federal de Viçosa", "InfoAlto", "lucasbrasil7@outlook.com", "github.com/lucasbrol", "instagram.com/lucasbr_ol", "viajar", "ParkFinder", "AlphaPulse", "40 horas semanais", "julho de 2027", "Interestelar"]) {
+    for (const fact of ["Ouro Branco", "Universidade Federal de Viçosa", "InfoAlto", "lucasbrasil7@outlook.com", "github.com/lucasbrol", "instagram.com/lucasbr_ol", "viajar", "TCC", "AlphaPulse", "40 horas semanais", "julho de 2027", "Interestelar"]) {
       expect(all).toContain(fact);
     }
   });
@@ -48,9 +48,10 @@ describe("base de conhecimento", () => {
     expect(all).not.toMatch(/(domina|especialista em|expert em) (Python|Django|FastAPI|PyTorch|React)/i);
   });
 
-  it("descreve o ParkFinder atual (crowdsensing, sem imagens de satélite)", () => {
-    expect(all).toContain("crowdsensing");
-    expect(all.toLowerCase()).not.toContain("satélite");
+  it("não revela o TCC escondido (nome nem ideia) e diz que os detalhes ficam para a defesa", () => {
+    const lower = all.toLowerCase();
+    for (const term of ["parkfinder", "estacionamento", "crowdsensing", "parking"]) expect(lower).not.toContain(term);
+    expect(all).toMatch(/não divulgar o nome nem a ideia/);
   });
 
   it("cada seção de projeto cita no máximo um link (vira o link oficial do trecho)", () => {
