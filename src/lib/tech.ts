@@ -73,7 +73,7 @@ export const TECH_GROUPS: TechGroup[] = [
       { id: "sqlalchemy", name: "SQLAlchemy", src: SIMPLE("sqlalchemy"), usedIn: [PF, RF] },
       { id: "postgresql", name: "PostgreSQL + PostGIS", src: DEVICON("postgresql"), usedIn: [PF, RF] },
       { id: "jwt", name: "JWT", src: SIMPLE("jsonwebtokens"), usedIn: [PF] },
-      { id: "sqlite", name: "SQLite", src: DEVICON("sqlite"), usedIn: [AP, LB, RF] },
+      { id: "sqlite", name: "SQLite", src: DEVICON("sqlite"), usedIn: [AP, RF] },
       { id: "mysql", name: "MySQL", src: SIMPLE("mysql"), usedIn: [LB] },
       { id: "django", name: "Django", src: SIMPLE("django"), usedIn: [LB] },
       { id: "nodejs", name: "Node.js", src: DEVICON("nodejs"), usedIn: [EP] },

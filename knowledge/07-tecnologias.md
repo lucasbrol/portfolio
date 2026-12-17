@@ -31,7 +31,7 @@ Onde o Lucas usou cada tecnologia. Uma ferramenta aparecer aqui significa que el
 - Django e MySQL: e-commerce LabDeProg.
 - FastAPI, Pydantic, SQLAlchemy (assíncrono) e PostgreSQL: back-end do RideFleet.
 - Redis (Redis Streams e script Lua): filas de corridas e relógio de Lamport do RideFleet.
-- SQLite: AlphaPulse (banco da coleta de notícias), LabDeProg e testes do RideFleet.
+- SQLite: AlphaPulse (banco da coleta de notícias) e testes do RideFleet.
 - Node.js: ambiente do portfólio e do aplicativo Expo, e a API de demonstração (Express) do EventHub usada nos testes com Playwright.
 
 ## Mobile, web e DevOps — onde usou

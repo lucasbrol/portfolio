@@ -122,8 +122,8 @@ export const PROJECTS: Record<string, ProjectInfo> = {
     displayName: "LabDeProg — e-commerce",
     group: true,
     summary: {
-      pt: "Trabalho em grupo: e-commerce de roupas em Django com cadastro, login, catálogo e carrinho, testes com Pytest e Docker com MySQL.",
-      en: "Group project: a Django clothing store with sign-up, login, catalog and cart, Pytest tests and Docker with MySQL.",
+      pt: "Trabalho em grupo: e-commerce de roupas em Django com cadastro, login e vitrine de produtos, testes com Pytest e Docker com MySQL.",
+      en: "Group project: a Django clothing store with sign-up, login and a product showcase, Pytest tests and Docker with MySQL.",
     },
   },
   "sistema-de-eventos---sin-493": {
