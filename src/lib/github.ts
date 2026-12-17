@@ -43,6 +43,27 @@ export function redactHidden(md: string): string {
 /** Repositórios de trabalhos em grupo hospedados em contas de colegas. */
 export const COLLABORATIONS: RepoSummary[] = [
   {
+    name: "ElectionPulse",
+    description: "Trabalho em grupo (SIN 323 – IA, UFV): Sismo, previsão da volatilidade de ativos da bolsa e de quanto desse risco vem das eleições.",
+    url: "https://github.com/otavio-pierin/ElectionPulse",
+    language: "Python",
+    topics: [],
+    updatedAt: "",
+    homepage: null,
+    owner: "otavio-pierin",
+    collaboration: true,
+    featured: true,
+    displayName: "Sismo",
+    summary: {
+      pt: "Como um sismógrafo da bolsa: não diz para que lado o preço vai, e sim quanto ele deve tremer. Prevê a volatilidade de 13 ativos e mede quanto desse risco vem das eleições, com testes estatísticos e um app em Streamlit.",
+      en: "A seismograph for the stock market: it doesn't say which way prices go, but how much they should shake. It forecasts volatility for 13 assets and measures how much of that risk comes from elections, with statistical tests and a Streamlit app.",
+    },
+    event: {
+      pt: "Apresentado na Mostra Acadêmica de Projetos em Inteligência Artificial da UFV, 2026",
+      en: "Presented at UFV's Academic Showcase of Artificial Intelligence Projects, 2026",
+    },
+  },
+  {
     name: "SIN393-Leukemia-Classification",
     description: "Trabalho em grupo (SIN 393 – Visão Computacional, UFV): CNNs em PyTorch (ResNet50, DenseNet121, EfficientNet-B3) que classificam células leucêmicas em imagens de microscópio.",
     url: "https://github.com/otavio-pierin/SIN393-Leukemia-Classification",
@@ -168,7 +189,15 @@ export function enrichRepos(repos: RepoSummary[]): RepoSummary[] {
     .filter((r) => !isHiddenRepo(r.name))
     .map((r) => {
       const collab = COLLABORATIONS.find((c) => c.url === r.url);
-      if (collab) return { ...r, displayName: collab.displayName, summary: collab.summary, collaboration: true };
+      if (collab)
+        return {
+          ...r,
+          displayName: collab.displayName,
+          summary: collab.summary,
+          collaboration: true,
+          ...(collab.featured ? { featured: true } : {}),
+          ...(collab.event ? { event: collab.event } : {}),
+        };
       const info = r.owner.toLowerCase() === GITHUB_USER.toLowerCase() ? PROJECTS[r.name.toLowerCase()] : undefined;
       if (!info) return r;
       return {
@@ -261,6 +290,7 @@ export function repoToDoc(repo: RepoSummary, readme: string | null): RawDoc {
     "## Resumo",
     `${title} é um ${kind} no GitHub.`,
     repo.summary ? `Resumo: ${repo.summary.pt}` : "",
+    repo.event ? `${repo.event.pt}.` : "",
     repo.description ? `Descrição no GitHub: ${repo.description}` : repo.summary ? "" : "O repositório não tem descrição.",
     repo.language ? `Linguagem principal: ${repo.language}.` : "",
     repo.topics.length ? `Tópicos: ${repo.topics.join(", ")}.` : "",

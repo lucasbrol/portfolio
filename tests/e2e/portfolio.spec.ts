@@ -30,6 +30,8 @@ test.describe("Página", () => {
     await page.goto("/");
     const repos = page.getByTestId("repos");
     await expect(repos.getByRole("heading", { name: "EventHub — Playwright" })).toBeVisible();
+    await expect(repos.getByRole("heading").first()).toHaveText("Sismo");
+    await expect(repos).toContainText("Mostra Acadêmica");
     await expect(repos).toContainText("79 testes");
     await expect(repos).not.toContainText("Sem descrição");
     await page.getByTestId("lang-en").click();

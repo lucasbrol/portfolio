@@ -20,7 +20,7 @@ const pt = {
   chat: {
     title: "Faça uma pergunta sobre o Lucas",
     subtitle: "Assistente com IA que responde só com informações verificadas. Se não souber, ele avisa.",
-    placeholder: "Ex.: Do que se trata o AlphaPulse?",
+    placeholder: "Ex.: O que é o Sismo?",
     send: "Enviar",
     thinking: "Consultando a base…",
     suggestions: [
@@ -39,7 +39,7 @@ const pt = {
     body: [
       "Estou no 8º período de Sistemas de Informação na UFV – Campus Rio Paranaíba e sou trainee na InfoAlto, a empresa júnior do curso. Antes disso, me formei técnico em Metalurgia pelo IFMG e passei dois anos fazendo manutenção de computadores e atendendo clientes.",
       "Meu foco é QA: escrever bons casos de teste, reportar bugs de forma clara e automatizar o que se repete. Também curto desenvolvimento e estou aberto a outras áreas de tecnologia.",
-      "No TCC, estou desenvolvendo um aplicativo mobile com React Native e FastAPI, com mais de 100 testes automatizados; os detalhes da ideia ficam para a apresentação. Na graduação também mergulhei em IA: fine-tuning de um modelo de linguagem para notícias financeiras (AlphaPulse) e redes convolucionais para identificar leucemia em imagens de microscópio — sempre com o olhar de QA de checar se o resultado se sustenta.",
+      "No TCC, estou desenvolvendo um aplicativo mobile com React Native e FastAPI, com mais de 100 testes automatizados; os detalhes da ideia ficam para a apresentação. Na graduação também mergulhei em IA: previsão do risco da bolsa em períodos de eleição (Sismo), fine-tuning de um modelo de linguagem para notícias financeiras (AlphaPulse) e redes convolucionais para identificar leucemia em imagens de microscópio — sempre com o olhar de QA de checar se o resultado se sustenta.",
       "Fora do código: amo viajar, e curto filmes, discussões filosóficas, conversa com os amigos, games e futebol — jogo desde os 4 anos, disputo futsal universitário e torço pro Flamengo.",
     ],
   },
@@ -89,7 +89,7 @@ const en: typeof pt = {
   chat: {
     title: "Ask anything about Lucas",
     subtitle: "AI assistant that only answers from verified information. If it doesn't know, it says so.",
-    placeholder: "e.g. What is AlphaPulse about?",
+    placeholder: "e.g. What is Sismo?",
     send: "Send",
     thinking: "Searching the knowledge base…",
     suggestions: [
@@ -108,7 +108,7 @@ const en: typeof pt = {
     body: [
       "I'm in the 8th semester of Information Systems at UFV (Rio Paranaíba campus) and a trainee at InfoAlto, the program's student-run company. Before that, I earned a technical degree in Metallurgy from IFMG and spent two years repairing computers and helping customers.",
       "My focus is QA: writing good test cases, reporting bugs clearly and automating what repeats. I also enjoy development and I'm open to other areas in tech.",
-      "For my thesis I'm building a mobile app with React Native and FastAPI, with 100+ automated tests; the details of the idea will wait for the presentation. At university I also dove into AI: fine-tuning a language model on financial news (AlphaPulse) and CNNs that spot leukemia in microscope images — always with a QA eye on whether the results really hold up.",
+      "For my thesis I'm building a mobile app with React Native and FastAPI, with 100+ automated tests; the details of the idea will wait for the presentation. At university I also dove into AI: forecasting stock-market risk around elections (Sismo), fine-tuning a language model on financial news (AlphaPulse) and CNNs that spot leukemia in microscope images — always with a QA eye on whether the results really hold up.",
       "Away from code: I love traveling, and I enjoy movies, philosophical discussions, hanging out with friends, games and football — I've played since I was 4, compete in university futsal and support Flamengo.",
     ],
   },

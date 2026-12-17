@@ -81,8 +81,8 @@
     "owner": "lucasbrol",
     "displayName": "LabDeProg — e-commerce",
     "summary": {
-      "pt": "Trabalho em grupo: e-commerce de roupas em Django com cadastro, login, catálogo e carrinho, testes com Pytest e Docker com MySQL.",
-      "en": "Group project: a Django clothing store with sign-up, login, catalog and cart, Pytest tests and Docker with MySQL."
+      "pt": "Trabalho em grupo: e-commerce de roupas em Django com cadastro, login e vitrine de produtos, testes com Pytest e Docker com MySQL.",
+      "en": "Group project: a Django clothing store with sign-up, login and a product showcase, Pytest tests and Docker with MySQL."
     },
     "collaboration": true
   },
@@ -176,6 +176,27 @@
     "summary": {
       "pt": "Trabalho em grupo (SIN 323 – IA, UFV): sentimento de notícias do Ibovespa com FinBERT-PT-BR ajustado (88,4% de acurácia) e teste rigoroso de previsão do mercado.",
       "en": "Group project (AI, UFV): Ibovespa news sentiment with a fine-tuned FinBERT-PT-BR (88.4% accuracy) and a rigorous market-prediction test."
+    }
+  },
+  {
+    "name": "ElectionPulse",
+    "description": "Trabalho em grupo (SIN 323 – IA, UFV): Sismo, previsão da volatilidade de ativos da bolsa e de quanto desse risco vem das eleições.",
+    "url": "https://github.com/otavio-pierin/ElectionPulse",
+    "language": "Python",
+    "topics": [],
+    "updatedAt": "",
+    "homepage": null,
+    "owner": "otavio-pierin",
+    "collaboration": true,
+    "featured": true,
+    "displayName": "Sismo",
+    "summary": {
+      "pt": "Como um sismógrafo da bolsa: não diz para que lado o preço vai, e sim quanto ele deve tremer. Prevê a volatilidade de 13 ativos e mede quanto desse risco vem das eleições, com testes estatísticos e um app em Streamlit.",
+      "en": "A seismograph for the stock market: it doesn't say which way prices go, but how much they should shake. It forecasts volatility for 13 assets and measures how much of that risk comes from elections, with statistical tests and a Streamlit app."
+    },
+    "event": {
+      "pt": "Apresentado na Mostra Acadêmica de Projetos em Inteligência Artificial da UFV, 2026",
+      "en": "Presented at UFV's Academic Showcase of Artificial Intelligence Projects, 2026"
     }
   }
 ]

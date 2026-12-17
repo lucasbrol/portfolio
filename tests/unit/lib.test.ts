@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { chunkMarkdown, extractUrls, splitLong } from "@/lib/chunk";
-import { PROJECTS, cleanReadme, enrichRepos, fetchRepos, redactHidden, repoToDoc } from "@/lib/github";
+import { COLLABORATIONS, PROJECTS, cleanReadme, enrichRepos, fetchRepos, redactHidden, repoToDoc } from "@/lib/github";
 import type { RepoSummary } from "@/lib/types";
 import { rateLimit } from "@/lib/rate-limit";
 import { cosine, topK } from "@/lib/similarity";
@@ -137,6 +137,13 @@ describe("github", () => {
         expect(text.length, name).toBeLessThanOrEqual(260);
       }
     }
+  });
+
+  it("Sismo fica em destaque, como trabalho em grupo, e o evento vai para a base", () => {
+    const sismo = enrichRepos(COLLABORATIONS).find((r) => r.displayName === "Sismo")!;
+    expect(sismo.featured).toBe(true);
+    expect(sismo.collaboration).toBe(true);
+    expect(repoToDoc(sismo, null).text).toContain("Mostra Acadêmica");
   });
 
   it("repoToDoc usa o resumo revisado e o nome amigável", () => {

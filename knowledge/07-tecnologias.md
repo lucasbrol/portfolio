@@ -11,7 +11,7 @@ Onde o Lucas usou cada tecnologia. Uma ferramenta aparecer aqui significa que el
 - Swagger/OpenAPI: documentação da API do TCC e do RideFleet.
 
 ## Linguagens — onde usou
-- Python: TCC, AlphaPulse, Leukemia Classification, LabDeProg, RideFleet e os jogos em Pygame.
+- Python: TCC, Sismo, AlphaPulse, Leukemia Classification, LabDeProg, RideFleet e os jogos em Pygame.
 - TypeScript: aplicativo do TCC e este portfólio.
 - JavaScript: Agenda UFV, LabDeProg, o front-end do RideFleet e a automação de testes do EventHub com Playwright.
 - PHP: Agenda UFV.
@@ -19,11 +19,11 @@ Onde o Lucas usou cada tecnologia. Uma ferramenta aparecer aqui significa que el
 - HTML5 e CSS3: Agenda UFV e LabDeProg.
 
 ## Inteligência artificial — onde usou
-- PyTorch: AlphaPulse (LSTM, Bi-LSTM, CNN, Transformer) e Leukemia Classification (ResNet50, DenseNet121, EfficientNet-B3).
+- PyTorch: Sismo (LSTM opcional), AlphaPulse (LSTM, Bi-LSTM, CNN, Transformer) e Leukemia Classification (ResNet50, DenseNet121, EfficientNet-B3).
 - Hugging Face Transformers: fine-tuning do FinBERT-PT-BR no AlphaPulse.
-- scikit-learn, pandas, NumPy e Matplotlib: AlphaPulse e Leukemia Classification.
+- scikit-learn, pandas, NumPy e Matplotlib: Sismo, AlphaPulse e Leukemia Classification.
 - Jupyter e Kaggle: Leukemia Classification.
-- Streamlit: aplicação web do AlphaPulse.
+- Streamlit: aplicações web do Sismo e do AlphaPulse.
 - Gemini: assistente com RAG deste portfólio.
 
 ## Back-end e dados — onde usou
@@ -31,7 +31,7 @@ Onde o Lucas usou cada tecnologia. Uma ferramenta aparecer aqui significa que el
 - Django e MySQL: e-commerce LabDeProg.
 - FastAPI, Pydantic, SQLAlchemy (assíncrono) e PostgreSQL: back-end do RideFleet.
 - Redis (Redis Streams e script Lua): filas de corridas e relógio de Lamport do RideFleet.
-- SQLite: AlphaPulse (banco da coleta de notícias) e testes do RideFleet.
+- SQLite: Sismo e AlphaPulse (banco da coleta de notícias) e testes do RideFleet.
 - Node.js: ambiente do portfólio e do aplicativo Expo, e a API de demonstração (Express) do EventHub usada nos testes com Playwright.
 
 ## Mobile, web e DevOps — onde usou
