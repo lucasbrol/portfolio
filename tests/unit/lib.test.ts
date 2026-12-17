@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { chunkMarkdown, extractUrls, splitLong } from "@/lib/chunk";
-import { cleanReadme, repoToDoc } from "@/lib/github";
+import { PROJECTS, cleanReadme, enrichRepos, fetchRepos, redactHidden, repoToDoc } from "@/lib/github";
+import type { RepoSummary } from "@/lib/types";
 import { rateLimit } from "@/lib/rate-limit";
 import { cosine, topK } from "@/lib/similarity";
 import { geminiEmbedder, rateLimitDelayMs, tokenize } from "@/lib/embeddings";
@@ -91,6 +92,81 @@ describe("github", () => {
     expect(doc.url).toBe("https://github.com/o/AlphaPulse");
     expect(doc.text).toContain("trabalho em grupo");
     expect(doc.text).toContain("Link do repositório: https://github.com/o/AlphaPulse");
+  });
+
+  const repo = (name: string, extra: Partial<RepoSummary> = {}): RepoSummary => ({
+    name,
+    description: null,
+    url: `https://github.com/lucasbrol/${name}`,
+    language: null,
+    topics: [],
+    updatedAt: "2026-01-01T00:00:00Z",
+    homepage: null,
+    owner: "lucasbrol",
+    ...extra,
+  });
+
+  it("enrichRepos põe nome amigável, resumo em PT/EN e etiqueta de grupo", () => {
+    const [labdeprog] = enrichRepos([repo("labdeprog")]);
+    expect(labdeprog.displayName).toBe("LabDeProg — e-commerce");
+    expect(labdeprog.summary?.pt).toContain("Django");
+    expect(labdeprog.summary?.en).toContain("Django");
+    expect(labdeprog.collaboration).toBe(true);
+  });
+
+  it("enrichRepos mantém repositório novo (sem texto revisado) com a descrição do GitHub, depois dos destaques e do mais recente ao mais antigo", () => {
+    const out = enrichRepos([
+      repo("projeto-antigo", { description: "antigo", updatedAt: "2026-01-01T00:00:00Z" }),
+      repo("projeto-novo", { description: "novo", updatedAt: "2026-12-01T00:00:00Z" }),
+      repo("eventhub-playwright-tests"),
+    ]);
+    expect(out.map((r) => r.name)).toEqual(["eventhub-playwright-tests", "projeto-novo", "projeto-antigo"]);
+    expect(out[1].summary).toBeUndefined();
+    expect(out[1].description).toBe("novo");
+  });
+
+  it("enrichRepos não aplica textos do Lucas a repositório de mesmo nome em outra conta", () => {
+    const [other] = enrichRepos([repo("portfolio", { owner: "outra-pessoa", url: "https://github.com/outra-pessoa/portfolio" })]);
+    expect(other.summary).toBeUndefined();
+  });
+
+  it("todo resumo revisado tem PT e EN curtos o bastante para o card", () => {
+    for (const [name, info] of Object.entries(PROJECTS)) {
+      for (const text of [info.summary.pt, info.summary.en]) {
+        expect(text.length, name).toBeGreaterThan(20);
+        expect(text.length, name).toBeLessThanOrEqual(260);
+      }
+    }
+  });
+
+  it("repoToDoc usa o resumo revisado e o nome amigável", () => {
+    const [ep] = enrichRepos([repo("eventhub-playwright-tests")]);
+    const doc = repoToDoc(ep, null);
+    expect(doc.text).toContain("# Repositório: eventhub-playwright-tests (EventHub — Playwright)");
+    expect(doc.text).toContain("Resumo: Automação de testes");
+    expect(doc.text).not.toContain("não tem descrição");
+  });
+
+  it("o projeto escondido (TCC) some do site e da base, mesmo vindo do cache ou da API", async () => {
+    expect(enrichRepos([repo("ParkFinder"), repo("labdeprog")]).map((r) => r.name)).toEqual(["labdeprog"]);
+    const api = [
+      { name: "ParkFinder", description: "x", html_url: "u", language: null, pushed_at: "", homepage: null, fork: false, archived: false, private: false, owner: { login: "lucasbrol" } },
+      { name: "labdeprog", description: null, html_url: "u2", language: null, pushed_at: "", homepage: null, fork: false, archived: false, private: false, owner: { login: "lucasbrol" } },
+    ];
+    const fake = (async () => new Response(JSON.stringify(api))) as unknown as typeof fetch;
+    expect((await fetchRepos("lucasbrol", fake)).map((r) => r.name)).toEqual(["labdeprog"]);
+    expect(Object.keys(PROJECTS)).not.toContain("parkfinder");
+  });
+
+  it("tira do README de outros repositórios as seções e linhas sobre o projeto escondido", () => {
+    const md = "# Oi\nSou o Lucas.\nEstou fazendo o **ParkFinder**, meu TCC.\n### Now building: ParkFinder\nA crowdsensing app for drivers.\n<img alt=\"ParkFinder map\">\n### Stack\nPython e Playwright.";
+    const out = redactHidden(md);
+    expect(out).toContain("Sou o Lucas.");
+    expect(out).toContain("### Stack");
+    expect(out).toContain("Python e Playwright.");
+    expect(out.toLowerCase()).not.toContain("parkfinder");
+    expect(out).not.toContain("crowdsensing");
+    expect(cleanReadme(md).toLowerCase()).not.toContain("parkfinder");
   });
 });
 

@@ -56,6 +56,6 @@ Sem `GEMINI_API_KEY`, o índice é montado com embeddings "fake" (só para desen
 ## Atualizando informações
 
 - **Sobre mim:** edite os arquivos em `knowledge/` e faça push. O deploy refaz a base.
-- **Projetos:** basta criar/atualizar repositórios públicos no GitHub com um bom README.
+- **Projetos:** todo repositório público novo entra no site e no assistente sozinho no próximo deploy, com a descrição e o README do GitHub. Para dar a ele um nome amigável e um resumo revisado (PT e EN) no card, adicione uma entrada em `PROJECTS` (`src/lib/github.ts`); a ordem das entradas é a ordem dos cards. Para o assistente explicar o projeto em detalhes, escreva uma seção em `knowledge/06-projetos.md` (no máximo um link por seção).
 - **Tecnologias:** edite `src/lib/tech.ts` (nome, logo e onde foi usada) e rode `npm run icons` para baixar o logo para `public/tech/`. Mantenha `knowledge/07-tecnologias.md` igual, para o assistente também saber. Um teste garante que as duas listas batem.
 - **Esconder um repositório:** variável `GITHUB_EXCLUDE=nome1,nome2` na Vercel.

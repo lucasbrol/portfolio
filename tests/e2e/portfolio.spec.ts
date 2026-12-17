@@ -26,6 +26,25 @@ test.describe("Página", () => {
     for (const h of hrefs) expect(h).toMatch(/^https:\/\/github\.com\//);
   });
 
+  test("cada projeto tem nome amigável e resumo (nenhum card sem descrição), em PT e EN", async ({ page }) => {
+    await page.goto("/");
+    const repos = page.getByTestId("repos");
+    await expect(repos.getByRole("heading", { name: "EventHub — Playwright" })).toBeVisible();
+    await expect(repos).toContainText("79 testes");
+    await expect(repos).not.toContainText("Sem descrição");
+    await page.getByTestId("lang-en").click();
+    await expect(repos).toContainText("79 tests");
+    await expect(repos).not.toContainText("No description");
+  });
+
+  test("não mostra o projeto do TCC que o Lucas escondeu, em nenhum lugar da página", async ({ page }) => {
+    await page.goto("/");
+    const body = page.locator("body");
+    for (const term of [/parkfinder/i, /estacionamento/i, /parking/i]) await expect(body).not.toContainText(term);
+    await page.getByTestId("lang-en").click();
+    for (const term of [/parkfinder/i, /parking/i]) await expect(body).not.toContainText(term);
+  });
+
   test("troca o idioma para inglês e lembra a escolha", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("lang-en").click();
@@ -39,7 +58,7 @@ test.describe("Página", () => {
     await page.goto("/");
     await expect(page.locator("#habilidades")).toContainText("não quer dizer que domino todas");
     const chip = page.getByTestId("tech").locator(".chip", { hasText: "FastAPI" });
-    await expect(chip).toHaveAttribute("title", "Usado em: ParkFinder, RideFleet");
+    await expect(chip).toHaveAttribute("title", "Usado em: TCC, RideFleet");
     const img = chip.locator("img");
     await img.scrollIntoViewIfNeeded();
     await expect(img).toBeVisible();

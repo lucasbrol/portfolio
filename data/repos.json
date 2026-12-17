@@ -1,34 +1,74 @@
 [
   {
+    "name": "eventhub-playwright-tests",
+    "description": "API and UI test automation with Playwright (JavaScript) for EventHub, a demo event ticketing app. Page Object Model, data-driven tests, traceability to requirements, GitHub Actions CI.",
+    "url": "https://github.com/lucasbrol/eventhub-playwright-tests",
+    "language": "JavaScript",
+    "topics": [
+      "api-testing",
+      "e2e-testing",
+      "github-actions",
+      "javascript",
+      "page-object-model",
+      "playwright",
+      "qa",
+      "software-testing",
+      "test-automation"
+    ],
+    "updatedAt": "2026-11-26T17:38:44Z",
+    "homepage": "https://github.com/lucasbrol/Eventhub-qa-project",
+    "owner": "lucasbrol",
+    "displayName": "EventHub — Playwright",
+    "summary": {
+      "pt": "Automação de testes de API e UI com Playwright: 79 testes, Page Object Model, testes orientados a dados, rastreabilidade com os requisitos e CI que prova que os bugs antigos seriam pegos.",
+      "en": "API and UI test automation with Playwright: 79 tests, Page Object Model, data-driven tests, requirement traceability and CI that proves old bugs would be caught."
+    }
+  },
+  {
+    "name": "Eventhub-qa-project",
+    "description": "QA testing project focused on manual testing, test case design, bug reporting, retesting and Jira workflow management.",
+    "url": "https://github.com/lucasbrol/Eventhub-qa-project",
+    "language": null,
+    "topics": [],
+    "updatedAt": "2026-09-03T22:39:36Z",
+    "homepage": null,
+    "owner": "lucasbrol",
+    "displayName": "EventHub QA",
+    "summary": {
+      "pt": "Projeto de QA manual: requisitos, cenários e casos de teste, execução, reporte de bugs com severidade e prioridade, reteste e fluxo no Jira.",
+      "en": "Manual QA project: requirements, test scenarios and cases, execution, bug reports with severity and priority, retesting and a Jira workflow."
+    }
+  },
+  {
+    "name": "portfolio",
+    "description": null,
+    "url": "https://github.com/lucasbrol/portfolio",
+    "language": "TypeScript",
+    "topics": [],
+    "updatedAt": "2026-11-26T22:49:54Z",
+    "homepage": "https://portfolio-eight-vert-48.vercel.app",
+    "owner": "lucasbrol",
+    "displayName": "Este portfólio",
+    "summary": {
+      "pt": "Este site: Next.js com um assistente RAG (Gemini) que responde só o que sabe, testado com Vitest, Playwright, avaliação da IA e CI no GitHub Actions.",
+      "en": "This website: Next.js with a RAG assistant (Gemini) that only answers what it knows, tested with Vitest, Playwright, an AI evaluation and GitHub Actions CI."
+    }
+  },
+  {
     "name": "SIN142-RideFleet",
     "description": "Trabalho em grupo (SIN 142 – Sistemas Distribuídos, UFV): serviço de transporte que delega e recebe corridas por leilão em uma federação, com Redis Streams, relógio de Lamport, saga, Nginx e Prometheus/Grafana.",
     "url": "https://github.com/lucasbrol/SIN142-RideFleet",
     "language": "Python",
-    "topics": [
-      "distributed-systems",
-      "fastapi",
-      "redis",
-      "docker",
-      "prometheus"
-    ],
-    "updatedAt": "2026-11-26T00:00:00Z",
+    "topics": [],
+    "updatedAt": "2026-11-26T22:47:16Z",
     "homepage": null,
     "owner": "lucasbrol",
+    "displayName": "RideFleet",
+    "summary": {
+      "pt": "Trabalho em grupo (SIN 142 – Sistemas Distribuídos, UFV): serviço de transporte que delega e recebe corridas por leilão em uma federação, com Redis Streams, relógio de Lamport, saga, Nginx e Prometheus/Grafana.",
+      "en": "Group project (Distributed Systems, UFV): a ride service that hands off and takes rides through auctions in a federation, with Redis Streams, Lamport clocks, sagas, Nginx and Prometheus/Grafana."
+    },
     "collaboration": true
-  },
-  {
-    "name": "Eventhub-qa-project",
-    "description": "Projeto de QA: testes manuais, design de casos de teste, reporte de bugs, reteste e gestão de fluxo no Jira.",
-    "url": "https://github.com/lucasbrol/Eventhub-qa-project",
-    "language": null,
-    "topics": [
-      "qa",
-      "testing",
-      "jira"
-    ],
-    "updatedAt": "2026-09-01T00:00:00Z",
-    "homepage": null,
-    "owner": "lucasbrol"
   },
   {
     "name": "labdeprog",
@@ -36,9 +76,76 @@
     "url": "https://github.com/lucasbrol/labdeprog",
     "language": "CSS",
     "topics": [],
-    "updatedAt": "2026-09-01T00:00:00Z",
+    "updatedAt": "2026-09-04T19:23:36Z",
     "homepage": null,
-    "owner": "lucasbrol"
+    "owner": "lucasbrol",
+    "displayName": "LabDeProg — e-commerce",
+    "summary": {
+      "pt": "Trabalho em grupo: e-commerce de roupas em Django com cadastro, login, catálogo e carrinho, testes com Pytest e Docker com MySQL.",
+      "en": "Group project: a Django clothing store with sign-up, login, catalog and cart, Pytest tests and Docker with MySQL."
+    },
+    "collaboration": true
+  },
+  {
+    "name": "Sistema-de-eventos---SIN-493",
+    "description": null,
+    "url": "https://github.com/lucasbrol/Sistema-de-eventos---SIN-493",
+    "language": "PHP",
+    "topics": [],
+    "updatedAt": "2026-11-26T02:49:30Z",
+    "homepage": null,
+    "owner": "lucasbrol",
+    "displayName": "Agenda UFV",
+    "summary": {
+      "pt": "Trabalho em grupo (SIN 493 – Programação Web, UFV): agendamento de eventos com cadastro, login, busca e cancelamento, em PHP e JavaScript puros, sem frameworks nem banco.",
+      "en": "Group project (Web Programming, UFV): event scheduling with sign-up, login, search and cancellation, in plain PHP and JavaScript, with no frameworks or database."
+    },
+    "collaboration": true
+  },
+  {
+    "name": "Jogo-Caipihead-em-Python-",
+    "description": "Jogo mais complexo, com diferentes fases, baseado no jogo cuphead, feito em python com foco em orientação a objetos. ",
+    "url": "https://github.com/lucasbrol/Jogo-Caipihead-em-Python-",
+    "language": "Python",
+    "topics": [],
+    "updatedAt": "2025-10-07T22:23:38Z",
+    "homepage": null,
+    "owner": "lucasbrol",
+    "displayName": "Caipihead",
+    "summary": {
+      "pt": "Jogo em Python com Pygame inspirado no Cuphead, com fases, menus, sprites, sons e tempos de speed run, feito para praticar orientação a objetos.",
+      "en": "A Python/Pygame game inspired by Cuphead, with levels, menus, sprites, sounds and speedrun times, built to practice object-oriented programming."
+    }
+  },
+  {
+    "name": "Jogo-Cobrinha-em-Python-",
+    "description": "Jogo feito em python com foco em orientação em objetos ",
+    "url": "https://github.com/lucasbrol/Jogo-Cobrinha-em-Python-",
+    "language": "Python",
+    "topics": [],
+    "updatedAt": "2025-10-07T22:12:02Z",
+    "homepage": null,
+    "owner": "lucasbrol",
+    "displayName": "Jogo da cobrinha",
+    "summary": {
+      "pt": "Jogo da cobrinha (Snake) em Python com Pygame, feito para praticar orientação a objetos.",
+      "en": "A Snake game in Python with Pygame, built to practice object-oriented programming."
+    }
+  },
+  {
+    "name": "lucasbrol",
+    "description": null,
+    "url": "https://github.com/lucasbrol/lucasbrol",
+    "language": "Python",
+    "topics": [],
+    "updatedAt": "2026-11-26T22:47:25Z",
+    "homepage": null,
+    "owner": "lucasbrol",
+    "displayName": "Perfil do GitHub",
+    "summary": {
+      "pt": "README do meu perfil: cartão com todas as tecnologias que já usei e em qual projeto.",
+      "en": "My profile README: a card with every technology I've used and in which project."
+    }
   },
   {
     "name": "SIN393-Leukemia-Classification",
@@ -49,7 +156,12 @@
     "updatedAt": "",
     "homepage": null,
     "owner": "otavio-pierin",
-    "collaboration": true
+    "collaboration": true,
+    "displayName": "Leukemia Classification",
+    "summary": {
+      "pt": "Trabalho em grupo (SIN 393 – Visão Computacional, UFV): CNNs em PyTorch (ResNet50, DenseNet121, EfficientNet-B3) que classificam células leucêmicas em imagens de microscópio. Melhor modelo: DenseNet121, F1-macro 0,80.",
+      "en": "Group project (Computer Vision, UFV): PyTorch CNNs (ResNet50, DenseNet121, EfficientNet-B3) that classify leukemic cells in microscope images. Best model: DenseNet121, macro F1 0.80."
+    }
   },
   {
     "name": "AlphaPulse",
@@ -60,6 +172,10 @@
     "updatedAt": "",
     "homepage": null,
     "owner": "otavio-pierin",
-    "collaboration": true
+    "collaboration": true,
+    "summary": {
+      "pt": "Trabalho em grupo (SIN 323 – IA, UFV): sentimento de notícias do Ibovespa com FinBERT-PT-BR ajustado (88,4% de acurácia) e teste rigoroso de previsão do mercado.",
+      "en": "Group project (AI, UFV): Ibovespa news sentiment with a fine-tuned FinBERT-PT-BR (88.4% accuracy) and a rigorous market-prediction test."
+    }
   }
 ]

@@ -18,7 +18,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { chunkMarkdown, type RawDoc } from "../src/lib/chunk";
 import { embedderFor } from "../src/lib/embeddings";
-import { COLLABORATIONS, GITHUB_USER, fetchReadme, fetchRepos, repoToDoc } from "../src/lib/github";
+import { COLLABORATIONS, GITHUB_USER, enrichRepos, fetchReadme, fetchRepos, repoToDoc } from "../src/lib/github";
 import type { KnowledgeIndex, RepoSummary } from "../src/lib/types";
 
 const ROOT = process.cwd();
@@ -40,13 +40,13 @@ async function loadKnowledge(): Promise<RawDoc[]> {
 async function loadRepos(): Promise<{ repos: RepoSummary[]; docs: RawDoc[] }> {
   const cachePath = path.join(DATA, "repos.json");
   if (process.env.SKIP_GITHUB === "1") {
-    const repos: RepoSummary[] = existsSync(cachePath) ? JSON.parse(await readFile(cachePath, "utf8")) : [];
+    const repos = enrichRepos(existsSync(cachePath) ? JSON.parse(await readFile(cachePath, "utf8")) : []);
     console.log(`[index] SKIP_GITHUB=1 — usando ${repos.length} repositórios em cache`);
     return { repos, docs: repos.map((r) => repoToDoc(r, null)) };
   }
   try {
     const own = await fetchRepos();
-    const all = [...own, ...COLLABORATIONS];
+    const all = enrichRepos([...own, ...COLLABORATIONS]);
     const docs: RawDoc[] = [];
     for (const r of all) {
       const readme = await fetchReadme(r.owner, r.name).catch(() => null);
@@ -57,7 +57,7 @@ async function loadRepos(): Promise<{ repos: RepoSummary[]; docs: RawDoc[] }> {
   } catch (err) {
     // Se o GitHub falhar, o deploy não quebra: usamos o último cache.
     console.warn(`[index] Falha ao consultar o GitHub (${(err as Error).message}). Usando cache.`);
-    const repos: RepoSummary[] = existsSync(cachePath) ? JSON.parse(await readFile(cachePath, "utf8")) : COLLABORATIONS;
+    const repos = enrichRepos(existsSync(cachePath) ? JSON.parse(await readFile(cachePath, "utf8")) : COLLABORATIONS);
     return { repos, docs: repos.map((r) => repoToDoc(r, null)) };
   }
 }
@@ -66,8 +66,11 @@ async function loadRepos(): Promise<{ repos: RepoSummary[]; docs: RawDoc[] }> {
 function repoListDoc(repos: RepoSummary[]): RawDoc {
   const own = repos.filter((r) => !r.collaboration);
   const collab = repos.filter((r) => r.collaboration);
-  const line = (r: RepoSummary) =>
-    `- ${r.name}${r.language ? ` (${r.language})` : ""}${r.description ? `: ${r.description}` : ""} — ${r.url}`;
+  const line = (r: RepoSummary) => {
+    const about = r.summary?.pt ?? r.description;
+    const name = r.displayName && r.displayName !== r.name ? `${r.displayName} (repositório ${r.name})` : r.name;
+    return `- ${name}${r.language ? ` (${r.language})` : ""}${about ? `: ${about}` : ""} — ${r.url}`;
+  };
   return {
     id: "github:lista",
     title: "Lista de repositórios",
@@ -76,10 +79,10 @@ function repoListDoc(repos: RepoSummary[]): RawDoc {
       "# Projetos do Lucas no GitHub",
       "",
       "## Lista de repositórios e links",
-      `O perfil do Lucas no GitHub é https://github.com/${GITHUB_USER}. Repositórios públicos dele:`,
+      `O perfil do Lucas no GitHub é https://github.com/${GITHUB_USER}. Projetos individuais dele:`,
       ...own.map(line),
       "",
-      "Trabalhos em grupo dos quais o Lucas participou (hospedados na conta de colegas):",
+      "Trabalhos em grupo dos quais o Lucas participou (alguns hospedados na conta de colegas):",
       ...collab.map(line),
     ].join("\n"),
   };
