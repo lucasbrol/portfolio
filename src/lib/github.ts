@@ -43,9 +43,9 @@ export function redactHidden(md: string): string {
 /** Repositórios de trabalhos em grupo hospedados em contas de colegas. */
 export const COLLABORATIONS: RepoSummary[] = [
   {
-    name: "ElectionPulse",
+    name: "Sismo",
     description: "Trabalho em grupo (SIN 323 – IA, UFV): Sismo, previsão da volatilidade de ativos da bolsa e de quanto desse risco vem das eleições.",
-    url: "https://github.com/otavio-pierin/ElectionPulse",
+    url: "https://github.com/otavio-pierin/Sismo",
     language: "Python",
     topics: [],
     updatedAt: "",
@@ -62,6 +62,16 @@ export const COLLABORATIONS: RepoSummary[] = [
       pt: "Apresentado na Mostra Acadêmica de Projetos em Inteligência Artificial da UFV, 2026",
       en: "Presented at UFV's Academic Showcase of Artificial Intelligence Projects, 2026",
     },
+    photo: {
+      src: "/sismo-mostra.jpg",
+      width: 1200,
+      height: 935,
+      alt: {
+        pt: "Lucas e os colegas de grupo ao lado do banner do Sismo, na UFV",
+        en: "Lucas and his teammates next to the Sismo poster at UFV",
+      },
+    },
+    poster: "/sismo-banner.pdf",
   },
   {
     name: "SIN393-Leukemia-Classification",
@@ -197,6 +207,8 @@ export function enrichRepos(repos: RepoSummary[]): RepoSummary[] {
           collaboration: true,
           ...(collab.featured ? { featured: true } : {}),
           ...(collab.event ? { event: collab.event } : {}),
+          ...(collab.photo ? { photo: collab.photo } : {}),
+          ...(collab.poster ? { poster: collab.poster } : {}),
         };
       const info = r.owner.toLowerCase() === GITHUB_USER.toLowerCase() ? PROJECTS[r.name.toLowerCase()] : undefined;
       if (!info) return r;

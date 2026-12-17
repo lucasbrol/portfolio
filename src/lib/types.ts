@@ -39,6 +39,10 @@ export interface RepoSummary {
   featured?: boolean;
   /** Onde o projeto foi apresentado (linha em destaque no card). */
   event?: { pt: string; en: string };
+  /** Foto do projeto (só no card em destaque), com texto alternativo. */
+  photo?: { src: string; width: number; height: number; alt: { pt: string; en: string } };
+  /** PDF do banner apresentado. */
+  poster?: string;
 }
 
 export interface ChatMessage {

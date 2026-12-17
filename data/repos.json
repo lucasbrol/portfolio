@@ -179,9 +179,9 @@
     }
   },
   {
-    "name": "ElectionPulse",
+    "name": "Sismo",
     "description": "Trabalho em grupo (SIN 323 – IA, UFV): Sismo, previsão da volatilidade de ativos da bolsa e de quanto desse risco vem das eleições.",
-    "url": "https://github.com/otavio-pierin/ElectionPulse",
+    "url": "https://github.com/otavio-pierin/Sismo",
     "language": "Python",
     "topics": [],
     "updatedAt": "",
@@ -197,6 +197,16 @@
     "event": {
       "pt": "Apresentado na Mostra Acadêmica de Projetos em Inteligência Artificial da UFV, 2026",
       "en": "Presented at UFV's Academic Showcase of Artificial Intelligence Projects, 2026"
-    }
+    },
+    "photo": {
+      "src": "/sismo-mostra.jpg",
+      "width": 1200,
+      "height": 935,
+      "alt": {
+        "pt": "Lucas e os colegas de grupo ao lado do banner do Sismo, na UFV",
+        "en": "Lucas and his teammates next to the Sismo poster at UFV"
+      }
+    },
+    "poster": "/sismo-banner.pdf"
   }
 ]

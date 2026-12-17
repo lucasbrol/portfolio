@@ -171,14 +171,39 @@ export function Portfolio({ repos }: { repos: RepoSummary[] }) {
           </h2>
           <p className="block-sub">{t.projects.subtitle}</p>
           <div className="repos" data-testid="repos">
-            {[...featured, ...own, ...collab].map((r) => (
-              <a key={r.url} className={r.featured ? "repo repo-featured" : "repo"} href={r.url} target="_blank" rel="noopener noreferrer">
+            {featured.map((r) => (
+              <article key={r.url} className="repo repo-featured">
+                <div className="repo-body">
+                  <div className="repo-top">
+                    <h3>{r.displayName ?? r.name}</h3>
+                    {r.collaboration && <span className="tag">{t.projects.collab}</span>}
+                  </div>
+                  <p>{r.summary?.[lang] ?? r.description ?? t.projects.noDescription}</p>
+                  {r.event && <p className="repo-event">{r.event[lang]}</p>}
+                  <div className="repo-meta">
+                    {r.language && <span>{r.language}</span>}
+                    {r.poster && (
+                      <a className="repo-link" href={r.poster} target="_blank" rel="noopener noreferrer">
+                        {t.projects.poster} ↗
+                      </a>
+                    )}
+                    <a className="repo-link" href={r.url} target="_blank" rel="noopener noreferrer">
+                      {t.projects.view} ↗
+                    </a>
+                  </div>
+                </div>
+                {r.photo && (
+                  <img className="repo-photo" src={r.photo.src} alt={r.photo.alt[lang]} width={r.photo.width} height={r.photo.height} loading="lazy" />
+                )}
+              </article>
+            ))}
+            {[...own, ...collab].map((r) => (
+              <a key={r.url} className="repo" href={r.url} target="_blank" rel="noopener noreferrer">
                 <div className="repo-top">
                   <h3>{r.displayName ?? r.name}</h3>
                   {r.collaboration && <span className="tag">{t.projects.collab}</span>}
                 </div>
                 <p>{r.summary?.[lang] ?? r.description ?? t.projects.noDescription}</p>
-                {r.event && <p className="repo-event">{r.event[lang]}</p>}
                 <div className="repo-meta">
                   {r.language && <span>{r.language}</span>}
                   <span className="repo-link">{t.projects.view} ↗</span>
