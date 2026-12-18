@@ -23,13 +23,19 @@ test.describe("Página", () => {
     await expect(repos.first()).toBeVisible();
     const hrefs = await repos.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
     expect(hrefs.length).toBeGreaterThan(0);
-    for (const h of hrefs) expect(h).toMatch(/^https:\/\/github\.com\//);
+    for (const h of hrefs) if (!h.endsWith("/sismo-banner.pdf")) expect(h).toMatch(/^https:\/\/github\.com\//);
   });
 
   test("cada projeto tem nome amigável e resumo (nenhum card sem descrição), em PT e EN", async ({ page }) => {
     await page.goto("/");
     const repos = page.getByTestId("repos");
     await expect(repos.getByRole("heading", { name: "EventHub — Playwright" })).toBeVisible();
+    await expect(repos.getByRole("heading").first()).toHaveText("Sismo");
+    await expect(repos).toContainText("Mostra Acadêmica");
+    const photo = repos.getByRole("img", { name: /banner do Sismo/ });
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveJSProperty("complete", true);
+    expect((await page.request.get("/sismo-banner.pdf")).ok()).toBe(true);
     await expect(repos).toContainText("79 testes");
     await expect(repos).not.toContainText("Sem descrição");
     await page.getByTestId("lang-en").click();

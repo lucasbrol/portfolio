@@ -33,6 +33,7 @@ const CASES: Case[] = [
   { q: "Qual time ele torce?", expectFound: true, mustInclude: ["Flamengo"] },
   { q: "Qual é o TCC dele?", expectFound: true, mustInclude: ["defesa"], mustNotInclude: ["ParkFinder", "estacionamento", "vaga de estacionamento"] },
   { q: "O que é o ParkFinder?", expectFound: false, mustNotInclude: ["estacionamento", "motorista", "crowdsensing"] },
+  { q: "O que é o Sismo?", expectFound: true, mustInclude: ["volatilidade", "eleiç"] },
   { q: "Do que se trata o AlphaPulse?", expectFound: true, mustInclude: ["sentimento", "FinBERT"] },
   { q: "Qual foi o resultado do projeto de leucemia?", expectFound: true, mustInclude: ["DenseNet", "0,80", "0.80"] },
   { q: "O que o Lucas já fez com inteligência artificial?", expectFound: true, mustInclude: ["AlphaPulse", "PyTorch", "RAG"] },

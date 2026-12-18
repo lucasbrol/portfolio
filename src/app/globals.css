@@ -186,6 +186,16 @@ h1 span {
   display: flex; flex-direction: column; gap: 10px; padding: 20px; text-decoration: none;
   background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; transition: transform 0.15s, border-color 0.15s;
 }
+.repo.repo-featured:hover { transform: none; }
+.repo-body { display: flex; flex-direction: column; gap: 12px; flex: 1 1 380px; min-width: 0; justify-content: center; }
+.repo-photo { flex: 1 1 260px; min-width: 0; max-width: 100%; height: auto; align-self: center; border-radius: 10px; }
+.repo.repo-featured .repo-body p { flex: none; }
+.repo.repo-featured .repo-meta { justify-content: flex-start; flex-wrap: wrap; gap: 8px 20px; }
+.repo.repo-featured .repo-link { margin-left: 0; }
+.repo.repo-featured { flex-direction: row; flex-wrap: wrap; gap: 24px; grid-column: 1 / -1; border-left: 4px solid var(--accent); }
+.repo.repo-featured h3 { font-size: 24px; }
+.repo.repo-featured p { font-size: 17px; max-width: 72ch; }
+.repo.repo-featured .repo-event { font-size: 15px; color: var(--ink); }
 .repo:hover { border-color: var(--ink); transform: translateY(-2px); }
 .repo-top { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
 .repo h3 { font: 600 16px var(--mono); margin: 0; word-break: break-word; }
